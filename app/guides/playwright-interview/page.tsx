@@ -71,7 +71,7 @@ export default function PlaywrightInterviewGuide() {
                 <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
                   <h3 className="font-bold text-gray-900 dark:text-white mb-2">Q: Why is getByRole() preferred for locators?</h3>
                   <p className="text-gray-700 dark:text-gray-300">
-                    It uses ARIA roles and accessible names, making tests resilient to HTML changes and validating accessibility. It's the most stable and semantically meaningful locator.
+                    It uses ARIA roles and accessible names, making tests resilient to HTML changes and validating accessibility. It&apos;s the most stable and semantically meaningful locator.
                   </p>
                 </div>
               </div>
@@ -107,7 +107,7 @@ export default function PlaywrightInterviewGuide() {
                 <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
                   <h3 className="font-bold text-gray-900 dark:text-white mb-2">Q: How to handle file downloads?</h3>
                   <p className="text-gray-700 dark:text-gray-300">
-                    Wrap trigger and event listener in Promise.all: const [dl] = await Promise.all([ page.waitForEvent('download'), page.click('#download') ]); Then dl.path() or dl.saveAs() to save.
+                    Wrap trigger and event listener in Promise.all: const [dl] = await Promise.all([ page.waitForEvent(&apos;download&apos;), page.click(&apos;#download&apos;) ]); Then dl.path() or dl.saveAs() to save.
                   </p>
                 </div>
 
@@ -121,7 +121,7 @@ export default function PlaywrightInterviewGuide() {
                 <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
                   <h3 className="font-bold text-gray-900 dark:text-white mb-2">Q: What is tracing?</h3>
                   <p className="text-gray-700 dark:text-gray-300">
-                    Playwright records every action, DOM snapshot, and network request as a trace. Enable via trace: 'on-first-retry'. View with: npx playwright show-trace trace.zip. Essential for debugging CI failures.
+                    Playwright records every action, DOM snapshot, and network request as a trace. Enable via trace: &apos;on-first-retry&apos;. View with: npx playwright show-trace trace.zip. Essential for debugging CI failures.
                   </p>
                 </div>
               </div>
@@ -134,9 +134,9 @@ export default function PlaywrightInterviewGuide() {
               
               <div className="space-y-4">
                 <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
-                  <h3 className="font-bold text-gray-900 dark:text-white mb-2">Q: Explain Playwright's architecture</h3>
+                  <h3 className="font-bold text-gray-900 dark:text-white mb-2">Q: Explain Playwright&apos;s architecture</h3>
                   <p className="text-gray-700 dark:text-gray-300">
-                    Uses CDP for Chromium, custom protocol for Firefox, WebKit's remote inspection protocol. Communicates via WebSocket. Launches browsers as subprocesses. Can run remote browser servers. No HTTP round-trips like Selenium WebDriver.
+                    Uses CDP for Chromium, custom protocol for Firefox, WebKit&apos;s remote inspection protocol. Communicates via WebSocket. Launches browsers as subprocesses. Can run remote browser servers. No HTTP round-trips like Selenium WebDriver.
                   </p>
                 </div>
 
@@ -150,21 +150,23 @@ export default function PlaywrightInterviewGuide() {
                 <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
                   <h3 className="font-bold text-gray-900 dark:text-white mb-2">Q: How to implement a custom reporter?</h3>
                   <p className="text-gray-700 dark:text-gray-300">
-                    Implement the Reporter interface: onBegin(), onTestBegin(), onTestEnd(), onEnd(). Register: reporter: ['./my-reporter.ts'] in config. Useful for sending results to dashboards or integrations.
+                    Implement the Reporter interface: onBegin(), onTestBegin(), onTestEnd(), onEnd(). Register: reporter: [&apos;./my-reporter.ts&apos;] in config. Useful for sending results to dashboards or integrations.
                   </p>
                 </div>
 
                 <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
                   <h3 className="font-bold text-gray-900 dark:text-white mb-2">Q: What is expect.poll()?</h3>
                   <p className="text-gray-700 dark:text-gray-300">
-                    Retries a custom function until it returns the expected value: await expect.poll(async () => (await getStatus()), {'{'}timeout: 30000{'}'}}).toBe('complete'); Great for eventually consistent operations.
+                    Retries a custom function until it returns the expected value:{' '}
+                    <code>await expect.poll(async () =&gt; getStatus(), {'{'} timeout: 30000 {'}'}).toBe(&apos;complete&apos;)</code>.{' '}
+                    Great for eventually consistent operations.
                   </p>
                 </div>
 
                 <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
                   <h3 className="font-bold text-gray-900 dark:text-white mb-2">Q: What is HAR format in Playwright?</h3>
                   <p className="text-gray-700 dark:text-gray-300">
-                    HTTP Archive - records all network traffic. Use await context.routeFromHAR('./rec.har') to replay recorded traffic. Enables stable offline testing or deterministic network mocking.
+                    HTTP Archive - records all network traffic. Use await context.routeFromHAR(&apos;./rec.har&apos;) to replay recorded traffic. Enables stable offline testing or deterministic network mocking.
                   </p>
                 </div>
               </div>
@@ -179,7 +181,7 @@ export default function PlaywrightInterviewGuide() {
                 <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 p-6 rounded-lg">
                   <h3 className="font-bold text-blue-900 dark:text-blue-100 mb-2">❓ Test fails on CI but passes locally. How do you debug?</h3>
                   <ol className="list-decimal ml-5 space-y-2 text-blue-800 dark:text-blue-300">
-                    <li>Enable trace: 'on-first-retry' and download trace artifact from CI</li>
+                    <li>Enable trace: &apos;on-first-retry&apos; and download trace artifact from CI</li>
                     <li>Run with --workers=1 to rule out parallelism issues</li>
                     <li>Increase actionTimeout - CI machines are often slower</li>
                     <li>Verify browser version: npx playwright install --with-deps on CI</li>
@@ -225,7 +227,7 @@ export default function PlaywrightInterviewGuide() {
                   <li>✓ Show CI/CD integration knowledge - interviewers love this</li>
                   <li>✓ Discuss test pyramid: unit (70%) → integration (20%) → E2E (10%)</li>
                   <li>✓ Talk about metrics: execution time, pass rate, flakiness percentage</li>
-                  <li>✓ Mention Playwright's trace viewer - shows deep debugging knowledge</li>
+                  <li>✓ Mention Playwright&apos;s trace viewer - shows deep debugging knowledge</li>
                   <li>✓ Explain how you handle test data - API setup vs UI setup</li>
                   <li>✓ Be ready to write code on whiteboard or shared screen</li>
                   <li>✓ Know validation vs verification in QA context</li>
@@ -236,12 +238,12 @@ export default function PlaywrightInterviewGuide() {
               <div className="bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 p-8 rounded-lg space-y-4 mt-6">
                 <h3 className="font-bold text-indigo-900 dark:text-indigo-100 text-lg">📝 Resume Tips</h3>
                 <ul className="space-y-3 text-indigo-800 dark:text-indigo-300">
-                  <li>✓ <strong>Quantify impact:</strong> "Reduced regression suite time from 4hrs to 45min using parallel execution"</li>
+                  <li>✓ <strong>Quantify impact:</strong> &quot;Reduced regression suite time from 4hrs to 45min using parallel execution&quot;</li>
                   <li>✓ <strong>List technologies:</strong> Playwright, TypeScript, GitHub Actions, Allure, Docker, Jenkins</li>
-                  <li>✓ <strong>Coverage metrics:</strong> "Maintained 800+ automated tests across 3 environments"</li>
-                  <li>✓ <strong>Architecture:</strong> "Designed POM framework adopted by 5-member QA team"</li>
-                  <li>✓ <strong>API testing:</strong> "Implemented API contract tests using Playwright + AJV"</li>
-                  <li>✓ <strong>CI/CD:</strong> "Integrated automation in GitHub Actions with Slack notifications"</li>
+                  <li>✓ <strong>Coverage metrics:</strong> &quot;Maintained 800+ automated tests across 3 environments&quot;</li>
+                  <li>✓ <strong>Architecture:</strong> &quot;Designed POM framework adopted by 5-member QA team&quot;</li>
+                  <li>✓ <strong>API testing:</strong> &quot;Implemented API contract tests using Playwright + AJV&quot;</li>
+                  <li>✓ <strong>CI/CD:</strong> &quot;Integrated automation in GitHub Actions with Slack notifications&quot;</li>
                   <li>✓ <strong>Action verbs:</strong> Designed, Built, Optimized, Reduced, Increased, Led, Mentored</li>
                 </ul>
               </div>
